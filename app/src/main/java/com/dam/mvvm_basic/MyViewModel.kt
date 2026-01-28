@@ -21,6 +21,8 @@ class MyViewModel(): ViewModel() {
     // usamos mutable, ya que la queremos modificar
     var _numbers = MutableStateFlow(0)
 
+    var color = MutableStateFlow(Cor.entries)
+
     // inicializamos variables cuando instanciamos
     init {
         // estado inicial
@@ -89,5 +91,10 @@ class MyViewModel(): ViewModel() {
             Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
             delay(1500)
         }
+    }
+
+    fun color(cor: String) {
+        color.value = Cor.entries
+        Log.d(TAG_LOG, "color - Estado: ${estadoActual.value}")
     }
 }

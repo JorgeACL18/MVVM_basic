@@ -44,17 +44,17 @@ fun IU(miViewModel: MyViewModel) {
         Column {
             Row {
                 // creo un boton rojo
-                Boton(miViewModel, Colores.CLASE_ROJO)
+                Boton(miViewModel, Colores.CLASE_ROJO, Cor.ROJO_B)
 
                 // creo un boton verde
-                Boton(miViewModel, Colores.CLASE_VERDE)
+                Boton(miViewModel, Colores.CLASE_VERDE, Cor.VERDE_B)
             }
             Row {
                 // creo un boton azul
-                Boton(miViewModel, Colores.CLASE_AZUL)
+                Boton(miViewModel, Colores.CLASE_AZUL, Cor.AZUL_B)
 
                 // creo un boton amarillo
-                Boton(miViewModel, Colores.CLASE_AMARILLO)
+                Boton(miViewModel, Colores.CLASE_AMARILLO, Cor.AMARILLO_B)
             }
         }
         // creao boton Start
@@ -63,7 +63,7 @@ fun IU(miViewModel: MyViewModel) {
 }
 
 @Composable
-fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
+fun Boton(miViewModel: MyViewModel, enum_color: Colores, cor: Cor) {
 
     // para que sea mas facil la etiqueta del log
     val TAG_LOG = "miDebug"
@@ -80,6 +80,7 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
         // utilizamos el color del enum
         colors =  ButtonDefaults.buttonColors(enum_color.color),
         onClick = {
+            miViewModel.color(cor.txt)
             Log.d(TAG_LOG, "Dentro del boton: ${enum_color.ordinal}")
             miViewModel.comprobar(enum_color.ordinal)
                   },
@@ -89,6 +90,12 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
         // utilizamos el texto del enum
         Text(text = enum_color.txt, fontSize = 10.sp)
     }
+
+    Spacer(modifier = Modifier.size(10.dp))
+    Text (
+        text = "Color seleccionado: " + cor.txt,
+        fontSize = 12.sp
+    )
 }
 
 @Composable

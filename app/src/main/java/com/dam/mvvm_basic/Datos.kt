@@ -23,6 +23,13 @@ enum class Colores(val color: Color, val color_suave: Color = Color.Transparent,
     CLASE_START(color = Color.Magenta, color_suave = Color.Red, txt = "Start")
 }
 
+enum class Cor(val txt: String) {
+    ROJO_B(txt = "Rojo"),
+    VERDE_B(txt = "Verde"),
+    AZUL_B(txt = "Azul"),
+    AMARILLO_B(txt = "Amarillo"),
+}
+
 /**
  * Estados del juego
  * INICIO: estado inicial
