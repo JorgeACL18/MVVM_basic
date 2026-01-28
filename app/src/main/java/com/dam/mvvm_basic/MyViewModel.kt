@@ -3,6 +3,7 @@ package com.dam.mvvm_basic
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -20,6 +21,15 @@ class MyViewModel(): ViewModel() {
     // este va a ser nuestra lista para la secuencia random
     // usamos mutable, ya que la queremos modificar
     var _numbers = MutableStateFlow(0)
+
+    // variable para el tiempo que queda del conteo
+    var _tiempo = MutableStateFlow(0)
+
+    // job para la corutina del contador
+    var contador: Job? = null
+
+    // estado del contador
+    var cuenta = MutableStateFlow(EstadosAuxiliares.INACTIVA)
 
     // inicializamos variables cuando instanciamos
     init {
@@ -88,6 +98,21 @@ class MyViewModel(): ViewModel() {
             Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
             Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
             delay(1500)
+        }
+    }
+
+    fun tiempoBotones() {
+        if (estadoActual.value == Estados.ADIVINANDO) {
+            cuenta.value = EstadosAuxiliares.ACTIVA
+            contador = viewModelScope.launch {
+                for (i in 0 downTo 1000) {
+                    _tiempo.value = i
+                    Log.d(TAG_LOG, "Cuenta: ${_tiempo.value} segundos")
+                    delay(1000)
+                }
+                cuenta.value = EstadosAuxiliares.INACTIVA
+                estadoActual.value = Estados.INICIO
+            }
         }
     }
 }

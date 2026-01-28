@@ -80,6 +80,7 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
         // utilizamos el color del enum
         colors =  ButtonDefaults.buttonColors(enum_color.color),
         onClick = {
+            miViewModel.tiempoBotones()
             Log.d(TAG_LOG, "Dentro del boton: ${enum_color.ordinal}")
             miViewModel.comprobar(enum_color.ordinal)
                   },
@@ -89,6 +90,14 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
         // utilizamos el texto del enum
         Text(text = enum_color.txt, fontSize = 10.sp)
     }
+}
+
+@Composable
+fun Conteo(miViewModel: MyViewModel) {
+    val tiempo by miViewModel._tiempo.collectAsState()
+    Text(
+        text = "$tiempo"
+    )
 }
 
 @Composable
